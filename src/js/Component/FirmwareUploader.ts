@@ -3,6 +3,7 @@ import CryptoJS from 'crypto-js'
 import { ESPLoader, LoaderOptions, FlashOptions, Transport, IEspLoaderTerminal } from 'esptool-js'
 import LittleFSWASMPreferences from '@nemo-k-org/littlefs-wasm-preferences'
 
+import { OperationMode } from '../types'
 import { SensorParameter } from '../SensorParameters'
 
 class FirmwareUploader {
@@ -23,8 +24,8 @@ class FirmwareUploader {
     this.preferencesImage = new ArrayBuffer()
   }
 
-  uploadFirmware = async (firmwareURL: string, sensorParameters: SensorParameter[]): Promise<boolean> => {
-    if (!await this.createPreferencesImage(sensorParameters)) {
+  uploadFirmware = async (firmwareURL: string, sensorParameters: SensorParameter[], operationMode: OperationMode): Promise<boolean> => {
+    if (['both', 'settings'].includes(operationMode) && !await this.createPreferencesImage(sensorParameters)) {
       this.espLoaderTerminal.writeLine('Creating preferences image failed')
       return false
     }
@@ -35,13 +36,13 @@ class FirmwareUploader {
       return false
     }
 
-    if (!await this.downloadFirmwareFromBackend(firmwareURL)) {
+    if (['both', 'program'].includes(operationMode) && !await this.downloadFirmwareFromBackend(firmwareURL)) {
       this.espLoaderTerminal.writeLine('Firmware upload failed: could not download firmware from backend')
       await this.serialDisconnect()
       return false
     }
 
-    if (!await this.uploadFirmwareToMicrocontroller()) {
+    if (!await this.uploadFirmwareToMicrocontroller(operationMode)) {
       this.espLoaderTerminal.writeLine('Firmware upload failed: could not upload firmware to microcontroller')
       await this.serialDisconnect()
       return false
@@ -126,17 +127,28 @@ class FirmwareUploader {
     return true
   }
 
-  uploadFirmwareToMicrocontroller = async (): Promise<boolean> => {
-    const flashOptionsFileArray = [
-      {
+  uploadFirmwareToMicrocontroller = async (operationMode: OperationMode): Promise<boolean> => {
+    console.debug(`uploadFirmwareToMicrocontroller - operationMode: ${operationMode}`)
+    const flashOptionsFileArray = []
+
+    if (!['both', 'program', 'settings'].includes(operationMode)) {
+      console.debug(`uploadFirmwareToMicrocontroller - unknown operationMode: ${operationMode}`)
+      return false
+    }
+
+    if (operationMode === 'both' || operationMode === 'program') {
+      flashOptionsFileArray.push({
         data: new Uint8Array(this.firmwareImage),
         address: 0x0
-      },
-      {
+      })
+    }
+
+    if (operationMode === 'both' || operationMode === 'settings') {
+      flashOptionsFileArray.push({
         data: this.preferencesImage,
         address: 0xBB000
-      }
-    ]
+      })
+    }
 
     try {
       const flashOptions: FlashOptions = {
