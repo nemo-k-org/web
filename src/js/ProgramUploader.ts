@@ -1,6 +1,6 @@
 import * as m from './lib/MQuery'
 
-import { SensorType, Firmwares } from './types'
+import { OperationMode, SensorType, Firmwares } from './types'
 import { SensorParameters, SensorParameter } from './SensorParameters'
 import FirmwareUploader from './Component/FirmwareUploader'
 import DebugTerminal from './DebugTerminal'
@@ -22,19 +22,22 @@ class ProgramUploader {
   }
 
   activateButtons = () => {
-    m.OnEvent('.radioSensorType', 'change', () => {
-      const newSensorType: SensorType | null = this.getCurrentSensorType()
+    m.OnEvent('.radioSensorType', 'change', this.onSensorTypeChange)
 
-      if (newSensorType !== null) {
-        this.onSensorTypeChange(newSensorType)
-      }
-    })
+    m.OnEvent('.radioOperationMode', 'change', this.onOperationModeChange)
 
     m.OnClick('#buttonUploadProgram', this.uploadProgramAndSensorParameters)
+
+    this.onSensorTypeChange()
+    this.onOperationModeChange()
   }
 
   getCurrentSensorType = (): SensorType | null => {
     return m.GetFormRadioValue('sensorType') as SensorType
+  }
+
+  getCurrentOperationMode = (): OperationMode | null => {
+    return m.GetFormRadioValue('operationMode') as OperationMode
   }
 
   getCurrentSensorFirmwareURL = (): string | null => {
@@ -55,11 +58,41 @@ class ProgramUploader {
     return this.sensorParameters.getParameters()
   }
 
-  onSensorTypeChange = (sensorType: SensorType) => {
-    if (sensorType in this.firmwares) {
+  onSensorTypeChange = () => {
+    const newSensorType: SensorType | null = this.getCurrentSensorType()
+
+    if (newSensorType === null) {
+      return
+    }
+
+    if (newSensorType in this.firmwares) {
       m.Hide('.sensorParameter')
       m.Show('.sensorParameterCommon')
-      m.Show(this.firmwares[sensorType].uiParameterSelector)
+      m.Show(this.firmwares[newSensorType].uiParameterSelector)
+    }
+  }
+
+  onOperationModeChange = () => {
+    const newOperationMode: OperationMode | null = this.getCurrentOperationMode()
+
+    if (newOperationMode === null) {
+      return
+    }
+
+    m.Hide('.labelUpload')
+
+    if (newOperationMode === 'program') {
+      m.Show('#labelUploadProgram')
+      m.Hide('#formSettings')
+    } else if (newOperationMode === 'settings') {
+      m.Show('#labelUploadSettings')
+      m.Show('#formSettings')
+    } else {
+      m.Show('#labelUploadProgram')
+      m.Show('#formSettings')
+      if (newOperationMode !== 'both') {
+        console.error(`Unknown operation mode: ${newOperationMode}`)
+      }
     }
   }
 
@@ -70,11 +103,16 @@ class ProgramUploader {
       return
     }
 
+    const operationMode = this.getCurrentOperationMode()
+    if (!operationMode) {
+      return
+    }
+
     const sensorParameters: SensorParameter[] = this.getCurrentSensorParameters()
 
     const firmwareUploader = new FirmwareUploader(this.debugTerminal.espLoaderTerminal)
 
-    const firmwareUploaded = await firmwareUploader.uploadFirmware(firmwareURL, sensorParameters)
+    const firmwareUploaded = await firmwareUploader.uploadFirmware(firmwareURL, sensorParameters, operationMode)
 
     if (firmwareUploaded) {
       this.debugTerminal.espLoaderTerminal.writeLine('Program uploaded successfully. You may now disconnect your microcontroller from your computer.')
