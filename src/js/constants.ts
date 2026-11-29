@@ -43,14 +43,20 @@ export const SENSOR_PARAMETERS: SensorParameter[] = [
     type: 'string',
   },
   {
+    htmlId: '#sensorParameterAdminPassword',
+    key: 'admpass',
+    value: null,
+    type: 'string',
+  },
+  {
     htmlId: '#sensorParameterSsid',
     key: 'ssid',
     value: null,
     type: 'string',
   },
   {
-    htmlId: '#sensorParameterPass',
-    key: 'pass',
+    htmlId: '#sensorParameterSsidPassword',
+    key: 'ssidpass',
     value: null,
     type: 'string',
   },
