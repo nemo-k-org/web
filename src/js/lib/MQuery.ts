@@ -14,8 +14,8 @@ export const SetText = (selector: string, newText: string) => {
   elements.forEach((element) => { element.innerText = newText })
 }
 
-export const GetText = (selector: string): string => {
-  let text = null
+export const GetText = (selector: string): string | null => {
+  let text: string | null = null
 
   const elements = document.querySelectorAll<HTMLElement>(selector)
   elements.forEach((element) => { text = element.innerText })
@@ -113,7 +113,7 @@ const intialiseMQueryEventHandlers = (eventType: string) => {
   }
 }
 
-const mQueryEventHandler = (event: MouseEvent) => {
+const mQueryEventHandler = (event: Event) => {
   const target = event.target
 
   if (!(target instanceof Element)) return
@@ -155,7 +155,7 @@ export const FormInputEnable = (selector: string) => {
 }
 
 export const GetFormInputValue = (selector: string): string => {
-  let value: string
+  let value = ''
 
   const elements = Array.from(document.querySelectorAll<HTMLInputElement>(selector))
   elements.forEach((element) => { value = element.value })
@@ -197,8 +197,8 @@ export const RemoveClass = (selector: string, cssClass: string) => {
   elements.forEach((element) => element.classList.remove(cssClass))
 }
 
-export const GetAttribute = (selector: string, attribute: string): string => {
-  let value: string
+export const GetAttribute = (selector: string, attribute: string): string | null => {
+  let value: string | null = null
 
   const elements = Array.from(document.querySelectorAll<HTMLElement>(selector))
   elements.forEach((element) => { value = element.getAttribute(attribute) })

@@ -29,11 +29,15 @@ build/littlefs.wasm: node_modules/@nemo-k-org/littlefs-wasm-preferences/dist/lit
 lint-js:
 	npx eslint "src/js/**"
 
+.PHONY: typecheck
+typecheck:
+	npx tsc -p .
+
 .PHONY: build-dev
-build-dev: lint-js build-js-dev build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
+build-dev: lint-js typecheck build-js-dev build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
 
 .PHONY: build-prod
-build-prod: lint-js build-js-prod build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
+build-prod: lint-js typecheck build-js-prod build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
 
 .PHONY: start
 start:

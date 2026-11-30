@@ -9,7 +9,7 @@ import { SensorParameter } from '../SensorParameters'
 class FirmwareUploader {
   serialDevice: any
   serialTransport: Transport | null
-  espLoader: ESPLoader
+  espLoader: ESPLoader | null
   espLoaderTerminal: IEspLoaderTerminal
   connectedChip: string
   firmwareImage: ArrayBuffer
@@ -18,10 +18,11 @@ class FirmwareUploader {
   constructor(espLoaderTerminal: IEspLoaderTerminal) {
     this.serialDevice = null
     this.serialTransport = null
+    this.espLoader = null
     this.connectedChip = ''
     this.espLoaderTerminal = espLoaderTerminal
     this.firmwareImage = new ArrayBuffer()
-    this.preferencesImage = new ArrayBuffer()
+    this.preferencesImage = new Uint8Array()
   }
 
   uploadFirmware = async (firmwareURL: string, sensorParameters: SensorParameter[], operationMode: OperationMode): Promise<boolean> => {
@@ -130,6 +131,11 @@ class FirmwareUploader {
   uploadFirmwareToMicrocontroller = async (operationMode: OperationMode): Promise<boolean> => {
     console.debug(`uploadFirmwareToMicrocontroller - operationMode: ${operationMode}`)
     const flashOptionsFileArray = []
+
+    if (this.espLoader === null) {
+      this.espLoaderTerminal.writeLine('Error: not connected to a microcontroller')
+      return false
+    }
 
     if (!['both', 'program', 'settings'].includes(operationMode)) {
       console.debug(`uploadFirmwareToMicrocontroller - unknown operationMode: ${operationMode}`)
