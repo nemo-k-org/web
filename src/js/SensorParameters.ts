@@ -1,13 +1,14 @@
 import { PreferenceType } from '@nemo-k-org/littlefs-wasm-preferences';
 
 import * as m from './lib/MQuery'
+import { SensorParameterKey } from './types';
 import { SENSOR_PARAMETERS } from './constants'
 
 export type SensorParameterType = 'string' | 'int'
 
 export interface SensorParameter {
     htmlId: string;
-    key: string,
+    key: SensorParameterKey,
     value: string | number | null;
     type: PreferenceType;
 }
