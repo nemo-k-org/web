@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Nemo-K web interface: a static, browser-only page that flashes [NemoK](https://nemok.org/) sensor firmware to ESP microcontrollers over Web Serial (via `esptool-js`) and writes per-sensor settings into a LittleFS preferences partition. The different firmware binaries (`.bin`) are defined in `src/js/constsnts.ts` and downloaded by the web frontend. The LittleFS preferences partition is created using [littlefs-wasm-preferences](https://github.com/nemo-k-org/littlefs-wasm-preferences) npm module. The frontend requires a browser with Web Serial support (Chromium-based; Firefox is also listed as supported in the UI).
+Nemo-K web interface: a static, browser-only page that flashes [NemoK](https://nemok.org/) sensor firmware to ESP microcontrollers over Web Serial (via `esptool-js`) and writes per-sensor settings into a LittleFS preferences partition. The different firmware binaries (`.bin`) are defined in `src/js/constants.ts` and downloaded by the web frontend. The LittleFS preferences partition is created using [littlefs-wasm-preferences](https://github.com/nemo-k-org/littlefs-wasm-preferences) npm module. The frontend requires a browser with Web Serial support (Chromium-based; Firefox is also listed as supported in the UI).
 
 ## Commands
 
@@ -13,12 +13,14 @@ npm install
 make build-dev      # lint + esbuild bundle with sourcemaps + copy static assets into build/
 make build-prod     # same, minified, no sourcemaps
 make lint-js        # npx eslint "src/js/**"
+make typecheck      # npx tsc -p . (type-check only, no output)
 make start          # serves build/ with `python3 -m http.server` (port 8000)
 ```
 
 - The README says `make build`, but no such target exists; use `build-dev` or `build-prod`.
-- Both build targets run lint first, so lint errors fail the build.
-- There is no separate TypeScript type-check step; esbuild strips types without checking them. `npx tsc --noEmit` currently stops on deprecated `tsconfig.json` options (`target: es5`, `moduleResolution: Node`) under the installed TypeScript 6. It needs `"ignoreDeprecations": "6.0"` or updated options before it can be used for type-checking.
+- Both build targets run lint and typecheck first, so lint or type errors fail the build.
+- esbuild strips types without checking them, so `tsc` (with `noEmit`) is the only type checker. `tsconfig.json` mirrors the esbuild setup (`target: es2020`, `moduleResolution: bundler`, `isolatedModules`). TypeScript 6 turns on `strict` by default, so null checks apply.
+- CSS imports in TS are typed by `src/js/global.d.ts`.
 - `build/` is gitignored and is the deploy root. Firmware binaries are **not** built here: they must be placed manually in `build/firmware/` with the filenames referenced in `src/js/constants.ts`.
 
 ### Tests and publishing (legacy)
