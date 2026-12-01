@@ -189,18 +189,15 @@ class FirmwareUploader {
 
     for (const sensorParameter of sensorParameters) {
       console.debug('createPreferencesImage', sensorParameter)
-      if (sensorParameter.value !== null) {
-        try {
-          preferencesFS.put(
-            sensorParameter.key,
-            sensorParameter.value,
-            sensorParameter.type
-          )
-
-        } catch (error: any) {
-          this.espLoaderTerminal.writeLine(`Error while adding values to preferences image: ${error.message}`)
-          return false
-        }
+      try {
+        preferencesFS.put(
+          sensorParameter.key,
+          sensorParameter.value,
+          sensorParameter.type
+        )
+      } catch (error: any) {
+        this.espLoaderTerminal.writeLine(`Error while adding values to preferences image: ${error.message}`)
+        return false
       }
     }
 
