@@ -5,7 +5,7 @@ import { SensorParameterKey, SensorParameterDefinitions } from './types'
 
 export interface SensorParameter {
   key: SensorParameterKey;
-  value: string | number | null;
+  value: string | number;
   type: PreferenceType;
 }
 
@@ -20,7 +20,6 @@ export class SensorParameters {
     this.definitions = definitions
   }
 
-  // Creates a (hidden) form field for every defined parameter
   renderFields = (container: HTMLElement) => {
     for (const key of Object.keys(this.definitions) as SensorParameterKey[]) {
       const definition = this.definitions[key]
@@ -60,12 +59,13 @@ export class SensorParameters {
 
   getParameters = (keys: SensorParameterKey[]): SensorParameter[] => {
     return keys.map((key) => {
+      const definition = this.definitions[key]
       const value = m.GetFormInputValue(`#${inputId(key)}`)
 
       return {
         key,
-        value: value === '' ? null : value,
-        type: this.definitions[key].type
+        value: value === '' ? definition.default : value,
+        type: definition.type
       }
     })
   }

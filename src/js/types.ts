@@ -16,6 +16,7 @@ export interface SensorParameterDefinition {
   label: string;
   helpHTML: string;
   type: PreferenceType;
+  default: number | string;
 }
 
 export type SensorParameterDefinitions = Record<SensorParameterKey, SensorParameterDefinition>
