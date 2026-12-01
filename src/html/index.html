@@ -52,47 +52,7 @@
             <p class="labelUpload" id="labelUploadProgram">Choose program to upload to the sensor:</p>
             <p class="labelUpload" id="labelUploadSettings">Which sensor type you have:</p>
 
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeTest" value="test" checked>
-                <label class="form-check-label" for="sensorTypeTest">
-                    Test sensor
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeTempDS18B20" value="tempds18b20">
-                <label class="form-check-label" for="sensorTypeTempDS18B20">
-                    Temperature DS18B20
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeTempMAX6675" value="tempmax6675">
-                <label class="form-check-label" for="sensorTypeTempMAX6675">
-                    Temperature MAX6675
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeGNSSNEO6mv2" value="gnssneo6mv2">
-                <label class="form-check-label" for="sensorTypeGNSSNEO6MV2">
-                    GNSS NEO6mv2 (SignalK)
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeGNSSNEO6mv2udp" value="gnssneo6mv2_udp">
-                <label class="form-check-label" for="sensorTypeGNSSNEO6mv2udp">
-                    GNSS NEO6mv2 (UDP)
-                </label>
-            </div>
-
-            <div class="form-check">
-                <input class="form-check-input radioSensorType" type="radio" name="sensorType" id="sensorTypeADCTanklevel" value="adctanklevel">
-                <label class="form-check-label" for="sensorTypeADCTanklevel">
-                    ADC Tank Level
-                </label>
-            </div>
+            <div id="sensorTypeArea"></div>
         </form>
 
         <div id="formSettings">
@@ -108,102 +68,7 @@
             </p>
 
             <form>
-                <div id="sensorParameterArea">
-                    <p class="sensorParameter sensorParameterNone">Please select sensor type.</p>
-
-                    <div class="form-group sensorParameter sensorParameterCommon">
-                        <label for="sensorParameterSsid">Your WiFi SSID</label>
-                        <input type="text" class="form-control" id="sensorParameterSsid" aria-describedby="sensorParameterSsidHelp">
-                        <small id="sensorParameterSsidHelp" class="form-text text-muted">
-                            The network name of your yacht for sensor to connect.
-                            Valid characters are a-z, A-Z, 0-9, - and _.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterCommon">
-                        <label for="sensorParameterSsidPassword">Your WiFi password</label>
-                        <input type="text" class="form-control" id="sensorParameterSsidPassword" aria-describedby="sensorParameterSsidPasswordHelp">
-                        <small id="sensorParameterSsidPasswordHelp" class="form-text text-muted">
-                            The network password of your yacht for sensor to connect
-                            Valid characters are a-z, A-Z, 0-9, - and _.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterHostname">Sensor Name</label>
-                        <input type="text" class="form-control" id="sensorParameterHostname" aria-describedby="sensorParameterHostnameHelp">
-                        <small id="sensorParameterHostnameHelp" class="form-text text-muted">
-                            Sensor name. This will be visible to SignalK server administrator and you can access the sensor using address <code>sensorname.local</code>.
-                            Valid characters are a-z, A-Z, 0-9, - and _.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterAdminPassword">Sensor Administrator Password</label>
-                        <input type="text" class="form-control" id="sensorParameterAdminPassword" aria-describedby="sensorParameterAdminPasswordHelp">
-                        <small id="sensorParameterAdminPasswordHelp" class="form-text text-muted">
-                            Administrator password. If set, this password is required to access sensor admin web server. The username is always "admin".
-                            Valid characters are a-z, A-Z, 0-9, - and _.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterSensorDelay">Sensor Delay</label>
-                        <input type="text" class="form-control" id="sensorParameterSensorDelay" aria-describedby="sensorParameterSensorDelayHelp">
-                        <small id="sensorParameterSensorDelayHelp" class="form-text text-muted">
-                            Delay in milliseconds between sensor value updates. Reasonable values start
-                            from 1000 where the sensor sends a new reading to server every second.
-                            Valid characters are 0-9.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterKey">SignalK Data Key</label>
-                        <input type="text" class="form-control" id="sensorParameterKey" aria-describedby="sensorParameterKey">
-                        <small id="sensorParameterKeyHelp" class="form-text text-muted">
-                            SignalK data key.
-                            Valid characters are a-z, A-Z, 0-9, -, _ and . (dot).
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterServerHost">Server IP</label>
-                        <input type="text" class="form-control" id="sensorParameterServerHost" aria-describedby="sensorParameterServerHostHelp">
-                        <small id="sensorParameterServerHostHelp" class="form-text text-muted">
-                            SignalK Server IP address. This an IPv4 of your SignalK server (e.g. 192.168.0.20).
-                            Valid characters are 0-9 and . (dot) .
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterDS18B20 sensorParameterMAX6675 sensorParameterGNSSneo6mv2 sensorParameterADCTanklevel">
-                        <label for="sensorParameterServerPort">Server Port Number</label>
-                        <input type="text" class="form-control" id="sensorParameterServerPort" aria-describedby="sensorParameterPortHelp">
-                        <small id="sensorParameterPortHelp" class="form-text text-muted">
-                            SignalK Server Port number. This is typically 80 or 3000.
-                            Valid characters are 0-9.
-                        </small>
-                    </div>
-
-                    <!-- ADC TankLevel -->
-
-                    <div class="form-group sensorParameter sensorParameterADCTanklevel">
-                        <label for="sensorParameterADCTanklevel0">Tank Level 0 %</label>
-                        <input type="text" class="form-control" id="sensorParameterADCTanklevel0" aria-describedby="sensorParameterADCTanklevel0Help">
-                        <small id="sensorParameterADCTanklevel0Help" class="form-text text-muted">
-                            ADC Tanklevel reading when tank is empty (0% ).
-                            Valid characters are 0-9.
-                        </small>
-                    </div>
-
-                    <div class="form-group sensorParameter sensorParameterADCTanklevel">
-                        <label for="sensorParameterADCTanklevel100">Tank Level 100 %</label>
-                        <input type="text" class="form-control" id="sensorParameterADCTanklevel100" aria-describedby="sensorParameterADCTanklevel100Help">
-                        <small id="sensorParameterADCTanklevel100Help" class="form-text text-muted">
-                            ADC Tanklevel reading when tank is full (100 %).
-                            Valid characters are 0-9.
-                        </small>
-                    </div>
-                    </div>
+                <div id="sensorParameterArea"></div>
 
                     <div id="modalUploadFirmwareProgressDialog" class="modal" tabindex="-1">
                         <div class="modal-dialog">
@@ -224,7 +89,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
             </form>
         </div>
 

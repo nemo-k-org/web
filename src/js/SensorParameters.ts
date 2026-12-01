@@ -1,31 +1,72 @@
-import { PreferenceType } from '@nemo-k-org/littlefs-wasm-preferences';
+import { PreferenceType } from '@nemo-k-org/littlefs-wasm-preferences'
 
 import * as m from './lib/MQuery'
-import { SensorParameterKey } from './types';
-import { SENSOR_PARAMETERS } from './constants'
-
-export type SensorParameterType = 'string' | 'int'
+import { SensorParameterKey, SensorParameterDefinitions } from './types'
 
 export interface SensorParameter {
-    htmlId: string;
-    key: SensorParameterKey,
-    value: string | number | null;
-    type: PreferenceType;
+  key: SensorParameterKey;
+  value: string | number | null;
+  type: PreferenceType;
 }
 
+const FIELD_CLASS = 'sensorParameter'
+
+const inputId = (key: SensorParameterKey): string => `sensorParameter-${key}`
 
 export class SensorParameters {
-    getParameters = (): SensorParameter[] => {
-        const formParameters: SensorParameter[] = SENSOR_PARAMETERS
+  definitions: SensorParameterDefinitions
 
-        for (const parameterIndex in formParameters) {
-            const value = m.GetFormInputValue(formParameters[parameterIndex].htmlId)
+  constructor (definitions: SensorParameterDefinitions) {
+    this.definitions = definitions
+  }
 
-            if (value) {
-                formParameters[parameterIndex].value = value
-            }
-        }
+  // Creates a (hidden) form field for every defined parameter
+  renderFields = (container: HTMLElement) => {
+    for (const key of Object.keys(this.definitions) as SensorParameterKey[]) {
+      const definition = this.definitions[key]
+      const id = inputId(key)
 
-        return formParameters
+      const group = document.createElement('div')
+      group.className = `form-group ${FIELD_CLASS}`
+      group.dataset.parameterKey = key
+      group.style.display = 'none'
+
+      const label = document.createElement('label')
+      label.htmlFor = id
+      label.textContent = definition.label
+
+      const input = document.createElement('input')
+      input.type = 'text'
+      input.className = 'form-control'
+      input.id = id
+      input.setAttribute('aria-describedby', `${id}-help`)
+
+      const help = document.createElement('small')
+      help.id = `${id}-help`
+      help.className = 'form-text text-muted'
+      help.innerHTML = definition.helpHTML
+
+      group.append(label, input, help)
+      container.append(group)
     }
+  }
+
+  showFields = (keys: SensorParameterKey[]) => {
+    m.Hide(`.${FIELD_CLASS}`)
+    for (const key of keys) {
+      m.Show(`.${FIELD_CLASS}[data-parameter-key="${key}"]`)
+    }
+  }
+
+  getParameters = (keys: SensorParameterKey[]): SensorParameter[] => {
+    return keys.map((key) => {
+      const value = m.GetFormInputValue(`#${inputId(key)}`)
+
+      return {
+        key,
+        value: value === '' ? null : value,
+        type: this.definitions[key].type
+      }
+    })
+  }
 }

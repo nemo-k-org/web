@@ -33,7 +33,7 @@ Single entry point `src/js/index.ts` → bundled by esbuild (`esbuild.common.mjs
 
 Flow:
 - `ProgramUploader` wires up the UI: the `operationMode` radio (`both` | `program` | `settings`) and the `sensorType` radio, then runs the upload when the button is clicked.
-- `SensorParameters` reads form inputs listed in `SENSOR_PARAMETERS` (`constants.ts`). Each entry maps an HTML input id to a preferences key and a type (`string` | `int`).
+- `SensorParameters` creates the parameter form fields from `SENSOR_PARAMETERS` (`constants.ts`), shows the ones the selected firmware needs, and reads their values. Each entry gives a preferences key its label, help text and type (`string` | `int`).
 - `Component/FirmwareUploader` does the hardware work:
   1. builds a LittleFS image (namespace `nemok`) from the non-null parameters using `@nemo-k-org/littlefs-wasm-preferences` (only in `both`/`settings` modes)
   2. opens the serial port and connects `ESPLoader` at 115200 baud
@@ -42,20 +42,16 @@ Flow:
 - `DebugTerminal` provides the `IEspLoaderTerminal` that all progress and errors are written to (an xterm.js panel and a status message area).
 - `lib/MQuery.ts` is a small in-house jQuery-like helper (`Show`, `Hide`, `OnClick`, `OnEvent`, `GetFormRadioValue`, `GetFormInputValue`, Bootstrap modals). Use it for DOM access rather than adding a library.
 
-### Sensor types and parameters span TS and HTML
+### Sensor types and parameters are defined in `constants.ts`
 
-Field visibility is driven by **CSS classes in `index.html`**, not by TypeScript data. On sensor change, every `.sensorParameter` is hidden, then `.sensorParameterCommon` and the sensor's `uiParameterSelector` (e.g. `.sensorParameterDS18B20`) are shown. `gnssneo6mv2` and `gnssneo6mv2_udp` share a selector. `Firmware.relatedSensorParameterKeys` is defined in `constants.ts` but nothing reads it yet.
+The sensor type radios and the parameter fields are generated at page load into the empty `#sensorTypeArea` and `#sensorParameterArea` containers in `index.html`. Don't add them to the HTML by hand.
+- `FIRMWARES` is the single source of truth for each sensor: its radio label (`legend`), firmware URL, and which parameter fields are shown and written to the preferences image (`relatedSensorParameterKeys`). Parameters that aren't listed are never sent, even if a hidden field has a value.
+- Sensor radios appear in `FIRMWARES` order, and the first one is selected by default. Fields appear in `SENSOR_PARAMETERS` order.
+- Element ids are generated as `sensorType-<type>` and `sensorParameter-<key>`.
 
-Adding a sensor type touches:
-- `SensorType` in `types.ts`
-- `FIRMWARES` in `constants.ts`
-- a `radioSensorType` input in `index.html`, plus adding its class to the relevant parameter `div`s
-- the `.bin` file in `build/firmware/`.
+Adding a sensor type: add it to `SensorType` (`types.ts`) and `FIRMWARES`, and put the `.bin` in `build/firmware/`.
 
-Adding a parameter touches:
-- `SensorParameterKey` in `types.ts`
-- `SENSOR_PARAMETERS` in `constants.ts`
-- the input in `index.html`.
+Adding a parameter: add it to `SensorParameterKey` (`types.ts`) and `SENSOR_PARAMETERS`; `Record` typing makes the compiler require an entry for every key. Then list it in the relevant firmwares' `relatedSensorParameterKeys`.
 
 Preference keys must match what the firmware reads (e.g. the SSID passphrase key is `ssidpass`, admin password is `admpass`).
 
