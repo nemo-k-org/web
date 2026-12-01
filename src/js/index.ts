@@ -5,10 +5,11 @@ import ProgramUploader from './ProgramUploader'
 
 const debugTerminal = new DebugTerminal()
 
-import { FIRMWARES } from './constants'
+import { FIRMWARES, SENSOR_PARAMETERS } from './constants'
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const programUploader = new ProgramUploader(
   FIRMWARES,
+  SENSOR_PARAMETERS,
   debugTerminal
 )

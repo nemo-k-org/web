@@ -1,111 +1,93 @@
-import { Firmwares } from './types'
+import { Firmwares, SensorParameterDefinitions } from './types'
 
 export const FIRMWARES: Firmwares = {
   test: {
     legend: 'Test sensor',
     url: '/firmware/firmware_test_http.bin',
-    uiParameterSelector: '.sensorParametertest',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass']
   },
   tempds18b20: {
     legend: 'Temperature sensor DS18B20',
     url: '/firmware/firmware_temp_ds18b20.bin',
-    uiParameterSelector: '.sensorParameterDS18B20',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass', 'delay', 'key', 'srvhost', 'srvport']
   },
   tempmax6675: {
     legend: 'Temperature sensor MAX6675',
     url: '/firmware/firmware_temp_max6675.bin',
-    uiParameterSelector: '.sensorParameterMAX6675',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass', 'delay', 'key', 'srvhost', 'srvport']
   },
   gnssneo6mv2: {
     legend: 'GNSS sensor NEO6MV2 (SignalK)',
     url: '/firmware/firmware_gnss_neo6mv2.bin',
-    uiParameterSelector: '.sensorParameterGNSSneo6mv2',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass', 'delay', 'key', 'srvhost', 'srvport']
   },
   gnssneo6mv2_udp: {
     legend: 'GNSS sensor NEO6MV2 (UDP)',
     url: '/firmware/firmware_gnss_neo6mv2_udp.bin',
-    uiParameterSelector: '.sensorParameterGNSSneo6mv2',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass', 'delay', 'key', 'srvhost', 'srvport']
   },
   adctanklevel: {
     legend: 'ADC Tanklevel sensor',
     url: '/firmware/firmware_adc_tanklevel.bin',
-    uiParameterSelector: '.sensorParameterADCTanklevel',
     relatedSensorParameterKeys: ['hostname', 'admpass', 'ssid', 'ssidpass', 'delay', 'key', 'srvhost', 'srvport', 'adctank0', 'adctank1']
   }
 }
 
-import { SensorParameter } from './SensorParameters'
-
-export const SENSOR_PARAMETERS: SensorParameter[] = [
-  {
-    htmlId: '#sensorParameterHostname',
-    key: 'hostname',
-    value: null,
+// Form fields are rendered in this order
+export const SENSOR_PARAMETERS: SensorParameterDefinitions = {
+  ssid: {
+    label: 'Your WiFi SSID',
+    helpHTML: 'The network name of your yacht for sensor to connect. Valid characters are a-z, A-Z, 0-9, - and _.',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterAdminPassword',
-    key: 'admpass',
-    value: null,
+  ssidpass: {
+    label: 'Your WiFi password',
+    helpHTML: 'The network password of your yacht for sensor to connect. Valid characters are a-z, A-Z, 0-9, - and _.',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterSsid',
-    key: 'ssid',
-    value: null,
+  hostname: {
+    label: 'Sensor Name',
+    helpHTML: 'Sensor name. This will be visible to SignalK server administrator and you can access the sensor using address <code>sensorname.local</code>. Valid characters are a-z, A-Z, 0-9, - and _.',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterSsidPassword',
-    key: 'ssidpass',
-    value: null,
+  admpass: {
+    label: 'Sensor Administrator Password',
+    helpHTML: 'Administrator password. If set, this password is required to access sensor admin web server. The username is always "admin". Valid characters are a-z, A-Z, 0-9, - and _.',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterSensorDelay',
-    key: 'delay',
-    value: null,
+  delay: {
+    label: 'Sensor Delay',
+    helpHTML: 'Delay in milliseconds between sensor value updates. Reasonable values start from 1000 where the sensor sends a new reading to server every second. Valid characters are 0-9.',
     type: 'int',
   },
-  {
-    htmlId: '#sensorParameterKey',
-    key: 'key',
-    value: null,
+  key: {
+    label: 'SignalK Data Key',
+    helpHTML: 'SignalK data key. Valid characters are a-z, A-Z, 0-9, -, _ and . (dot).',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterServerHost',
-    key: 'srvhost',
-    value: null,
+  srvhost: {
+    label: 'Server IP',
+    helpHTML: 'SignalK Server IP address. This an IPv4 of your SignalK server (e.g. 192.168.0.20). Valid characters are 0-9 and . (dot).',
     type: 'string',
   },
-  {
-    htmlId: '#sensorParameterServerPort',
-    key: 'srvport',
-    value: null,
+  srvport: {
+    label: 'Server Port Number',
+    helpHTML: 'SignalK Server Port number. This is typically 80 or 3000. Valid characters are 0-9.',
     type: 'int',
   },
-  {
-    htmlId: '#sensorParameterServerToken',
-    key: 'srvtoken',
-    value: null,
+  srvtoken: {
+    label: 'Server Token',
+    helpHTML: 'SignalK Server token. Typically you leave this empty as the server gives this to the sensor when you accept the sensor to access the server.',
+    type: 'string',
+  },
+  adctank0: {
+    label: 'Tank Level 0 %',
+    helpHTML: 'ADC Tanklevel reading when tank is empty (0 %). Valid characters are 0-9.',
     type: 'int',
   },
-  {
-    htmlId: '#sensorParameterADCTanklevel0',
-    key: 'adctank0',
-    value: null,
+  adctank1: {
+    label: 'Tank Level 100 %',
+    helpHTML: 'ADC Tanklevel reading when tank is full (100 %). Valid characters are 0-9.',
     type: 'int',
   },
-  {
-    htmlId: '#sensorParameterADCTanklevel100',
-    key: 'adctank1',
-    value: null,
-    type: 'int',
-  }
-]
+}

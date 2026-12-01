@@ -1,6 +1,6 @@
 import * as m from './lib/MQuery'
 
-import { OperationMode, SensorType, Firmwares } from './types'
+import { OperationMode, SensorType, Firmwares, SensorParameterDefinitions } from './types'
 import { SensorParameters, SensorParameter } from './SensorParameters'
 import FirmwareUploader from './Component/FirmwareUploader'
 import DebugTerminal from './DebugTerminal'
@@ -10,14 +10,52 @@ class ProgramUploader {
   debugTerminal: DebugTerminal
   sensorParameters: SensorParameters
 
-  constructor (firmwares: Firmwares, debugTerminal: DebugTerminal) {
+  constructor (firmwares: Firmwares, sensorParameterDefinitions: SensorParameterDefinitions, debugTerminal: DebugTerminal) {
     this.firmwares = firmwares
     this.debugTerminal = debugTerminal
 
-    this.sensorParameters = new SensorParameters()
+    this.sensorParameters = new SensorParameters(sensorParameterDefinitions)
 
     window.addEventListener('load', () => {
+      this.renderForm()
       this.activateButtons()
+    })
+  }
+
+  renderForm = () => {
+    const sensorTypeArea = document.querySelector<HTMLElement>('#sensorTypeArea')
+    if (sensorTypeArea) {
+      this.renderSensorTypes(sensorTypeArea)
+    }
+
+    const sensorParameterArea = document.querySelector<HTMLElement>('#sensorParameterArea')
+    if (sensorParameterArea) {
+      this.sensorParameters.renderFields(sensorParameterArea)
+    }
+  }
+
+  renderSensorTypes = (container: HTMLElement) => {
+    (Object.keys(this.firmwares) as SensorType[]).forEach((sensorType, index) => {
+      const id = `sensorType-${sensorType}`
+
+      const check = document.createElement('div')
+      check.className = 'form-check'
+
+      const input = document.createElement('input')
+      input.className = 'form-check-input radioSensorType'
+      input.type = 'radio'
+      input.name = 'sensorType'
+      input.id = id
+      input.value = sensorType
+      input.checked = index === 0
+
+      const label = document.createElement('label')
+      label.className = 'form-check-label'
+      label.htmlFor = id
+      label.textContent = this.firmwares[sensorType].legend
+
+      check.append(input, label)
+      container.append(check)
     })
   }
 
@@ -55,7 +93,13 @@ class ProgramUploader {
   }
 
   getCurrentSensorParameters = (): SensorParameter[] => {
-    return this.sensorParameters.getParameters()
+    const sensorType: SensorType | null = this.getCurrentSensorType()
+
+    if (sensorType === null || !(sensorType in this.firmwares)) {
+      return []
+    }
+
+    return this.sensorParameters.getParameters(this.firmwares[sensorType].relatedSensorParameterKeys)
   }
 
   onSensorTypeChange = () => {
@@ -66,9 +110,7 @@ class ProgramUploader {
     }
 
     if (newSensorType in this.firmwares) {
-      m.Hide('.sensorParameter')
-      m.Show('.sensorParameterCommon')
-      m.Show(this.firmwares[newSensorType].uiParameterSelector)
+      this.sensorParameters.showFields(this.firmwares[newSensorType].relatedSensorParameterKeys)
     }
   }
 
