@@ -5,6 +5,12 @@ import { SensorParameters, SensorParameter } from './SensorParameters'
 import FirmwareUploader from './Component/FirmwareUploader'
 import DebugTerminal from './DebugTerminal'
 
+const UPLOAD_BUTTON_LABELS: Record<OperationMode, string> = {
+  both: 'Upload Program and Settings',
+  program: 'Upload Program',
+  settings: 'Upload Settings'
+}
+
 class ProgramUploader {
   firmwares: Firmwares
   debugTerminal: DebugTerminal
@@ -122,6 +128,10 @@ class ProgramUploader {
     }
 
     m.Hide('.labelUpload')
+
+    if (newOperationMode in UPLOAD_BUTTON_LABELS) {
+      m.SetText('#buttonUploadProgram', UPLOAD_BUTTON_LABELS[newOperationMode])
+    }
 
     if (newOperationMode === 'program') {
       m.Show('#labelUploadProgram')
