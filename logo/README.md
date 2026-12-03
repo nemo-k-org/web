@@ -1,4 +1,4 @@
-# NemoK project logos
+# Nemo K project logos
 
 This folder contains NemoK project logos and Quicksand font.
 

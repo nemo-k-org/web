@@ -4,9 +4,9 @@
 <svg
    version="1.1"
    id="svg7910"
-   width="1635.0972"
+   width="1699.764"
    height="716.84766"
-   viewBox="0 0 1635.0972 716.84766"
+   viewBox="0 0 1699.7641 716.84766"
    sodipodi:docname="nemok-wide.svg"
    inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
    inkscape:export-filename="nemok-wide.svg"
@@ -29,12 +29,12 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      inkscape:zoom="0.94940807"
-     inkscape:cx="500.31174"
-     inkscape:cy="209.07764"
+     inkscape:cx="1153.8769"
+     inkscape:cy="519.79756"
      inkscape:window-width="1649"
      inkscape:window-height="1115"
      inkscape:window-x="32"
-     inkscape:window-y="175"
+     inkscape:window-y="13"
      inkscape:window-maximized="0"
      inkscape:current-layer="g7916" />
   <g
@@ -64,6 +64,6 @@
          id="tspan272"
          x="1192.1501"
          y="1098.0022"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:266.667px;font-family:Quicksand;-inkscape-font-specification:'Quicksand, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#0795c5">NemoK</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:266.667px;font-family:Quicksand;-inkscape-font-specification:'Quicksand, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#0795c5">Nemo K</tspan></text>
   </g>
 </svg>
