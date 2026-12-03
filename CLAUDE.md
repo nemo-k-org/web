@@ -28,7 +28,7 @@ make start          # serves build/ with `python3 -m http.server` (port 8000)
 
 ## Architecture
 
-The site has three static pages in `src/html/`: `index.html` (landing), `upload.html` (the flashing tool) and `instructions.html`. They share a header, nav and footer that are copied by hand into each page, so change all three together. Only `upload.html` loads JavaScript: the single esbuild entry `src/js/upload.ts` → `build/upload.js`. The other pages are plain HTML and CSS; the FAQ uses native `<details>`.
+The site has three static pages in `src/html/`: `index.html` (landing), `upload.html` (the flashing tool) and `instructions.html`. They share a header, nav and footer that are copied by hand into each page, so change all three together. There are two esbuild entries (`esbuild.common.mjs`): `src/js/upload.ts` → `build/upload.js` for `upload.html`, and `src/js/instructions.ts` → `build/instructions.js`, a small photo lightbox on `instructions.html`. It opens the photo of any `<a data-lightbox href="…">` in a native `<dialog>`. It does not import MQuery, which would pull in Bootstrap JS. `index.html` is plain HTML and CSS; the FAQ uses native `<details>`.
 
 The Makefile's `STATIC_TARGETS` copies everything else into `build/`:
 - the pages
@@ -48,7 +48,7 @@ Contrast rules:
 - White on SteelBlue is only 3.4:1, so buttons and links use Denim, and SteelBlue is for icons, the logo and accents.
 - DustyRose always takes Ink text, never white.
 
-Don't add images. Use the logos in `logo/` and Bootstrap Icons only.
+Apart from the hardware photos in `src/html/img/` (copied to `build/img/` by the `images-jpg` target and shown as `.check-list-img` thumbnails on the instructions page), don't add images. Use the logos in `logo/` and Bootstrap Icons.
 
 Flow:
 - `ProgramUploader` wires up the UI: the `operationMode` radio (`both` | `program` | `settings`) and the `sensorType` radio, then runs the upload when the button is clicked.

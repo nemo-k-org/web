@@ -1,5 +1,5 @@
 export const commonParameters = {
-    entryPoints: ['src/js/upload.ts'],
+    entryPoints: ['src/js/upload.ts', 'src/js/instructions.ts'],
     platform: 'browser',
     bundle: true,
     loader: {

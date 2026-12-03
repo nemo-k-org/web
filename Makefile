@@ -35,6 +35,12 @@ build/fonts/%: logo/Quicksand.zip
 	@mkdir -p $(@D)
 	unzip -p $< $* > $@
 
+.PHONY: images-jpg
+images-jpg:
+	-mkdir -p build/img/
+	-rm build/img/*.jpg
+	cp src/html/img/*.jpg build/img/
+
 build/img/%.svg: logo/svg/%.svg
 	@mkdir -p $(@D)
 	cp $< $@
@@ -47,7 +53,7 @@ build/littlefs.wasm: node_modules/@nemo-k-org/littlefs-wasm-preferences/dist/lit
 
 .PHONY: clean-build-targets
 clean-build-targets:
-	-rm -f build/upload.js build/upload.js.map
+	-rm -f build/upload.js build/upload.js.map build/instructions.js build/instructions.js.map
 
 .PHONY: build-js-dev
 build-js-dev: clean-build-targets
@@ -66,10 +72,10 @@ typecheck:
 	npx tsc -p .
 
 .PHONY: build-dev
-build-dev: lint-js typecheck build-js-dev $(STATIC_TARGETS)
+build-dev: lint-js typecheck build-js-dev images-jpg $(STATIC_TARGETS)
 
 .PHONY: build-prod
-build-prod: lint-js typecheck build-js-prod $(STATIC_TARGETS)
+build-prod: lint-js typecheck build-js-prod images-jpg $(STATIC_TARGETS)
 
 .PHONY: start
 start:

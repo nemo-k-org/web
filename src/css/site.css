@@ -389,6 +389,91 @@ code {
   flex: none;
 }
 
+.check-list-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.check-list .buy-links {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--nk-muted);
+}
+
+/* Product photo next to a check-list item. The photos have white
+   backgrounds, so fit the whole photo into a square box. */
+.check-list-img {
+  flex: none;
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--nk-lavender);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.check-list-img-link {
+  flex: none;
+  align-self: flex-start;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+}
+
+.check-list-img-link:hover .check-list-img {
+  border-color: var(--nk-steel);
+}
+
+/* Lightbox (src/js/instructions.ts) */
+.lightbox {
+  max-width: min(92vw, 60rem);
+  max-height: 92vh;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgba(var(--nk-ink-rgb), 0.35);
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(var(--nk-ink-rgb), 0.75);
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 1.5rem);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--nk-denim);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--nk-denim-dark);
+}
+
+@media (max-width: 575.98px) {
+  .check-list-img {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
 /* Callouts */
 .callout {
   display: flex;

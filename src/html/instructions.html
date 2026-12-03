@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
         <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
         <link rel="stylesheet" href="css/site.css">
+        <script src="instructions.js" defer></script>
     </head>
     <body>
         <header class="site-header">
@@ -40,8 +41,8 @@
                         <nav class="toc" aria-label="On this page">
                             <p class="fw-semibold mb-2">On this page</p>
                             <ol>
-                                <li><a href="#before">Before you start</a></li>
-                                <li><a href="#introduction">Things you need</a></li>
+                                <li><a href="#casting">Casting</a></li>
+                                <li><a href="#things">Things you need</a></li>
                                 <li><a href="#connect">Connect the parts</a></li>
                                 <li><a href="#upload">Upload the program</a></li>
                                 <li><a href="#signalk">Connect to Signal K</a></li>
@@ -52,29 +53,8 @@
                     </aside>
 
                     <div class="col-lg-9">
-                        <section id="before" class="doc-section">
-                            <h2><i class="bi bi-box-seam" aria-hidden="true"></i>Before you start</h2>
-                            <p>Gather these things before you begin:</p>
-                            <ul class="check-list">
-                                <!-- TODO: name the supported microcontroller board(s) and where to buy them -->
-                                <li><i class="bi bi-cpu" aria-hidden="true"></i><span>A small <strong>ESP-01s microcontroller</strong></span></li>
-                                <li><i class="bi bi-thermometer-half" aria-hidden="true"></i><span>The <strong>sensor board</strong> you want to use. You don't need one for the test sensor.</span></li>
-                                <li><i class="bi bi-plug" aria-hidden="true"></i><span>A <strong>USB-ESP-01s dongle</strong> that connects the ESP-01s microcontroller to the computer.</span></li>
-                                <li><i class="bi bi-browser-chrome" aria-hidden="true"></i><span>A computer with <strong>Chrome, Edge or Firefox</strong></span></li>
-                                <li><i class="bi bi-wifi" aria-hidden="true"></i><span>The <strong>name and password</strong> of your boat's WiFi network</span></li>
-                                <li><i class="bi bi-router" aria-hidden="true"></i><span>The <strong>IP address and port</strong> of your Signal K server, for example <code>192.168.0.20</code> and <code>3000</code></span></li>
-                            </ul>
-                            <div class="callout">
-                                <i class="bi bi-lightbulb" aria-hidden="true"></i>
-                                <p>
-                                    Trying Nemo K for the first time? Start with the <strong>test sensor</strong>.
-                                    It needs only the board, so you can practise the whole process before wiring anything.
-                                </p>
-                            </div>
-                        </section>
-
-                        <section id="introduction" class="doc-section">
-                            <h2><i class="bi bi-bag-heart" aria-hidden="true"></i>Things you need</h2>
+                        <section id="casting" class="doc-section">
+                            <h2><i class="bi bi-bag-heart" aria-hidden="true"></i>Casting</h2>
                             <p>
                                 A Nemo K sensor has these parts:
                                 <ul>
@@ -97,6 +77,72 @@
                                         without drilling any new holes to your beloved yacht.</li>
                                 </ul>
                             </p>
+                        </section>
+
+                        <section id="things" class="doc-section">
+                            <h2><i class="bi bi-box-seam" aria-hidden="true"></i>Things you need</h2>
+                            <p>Gather these things before you begin:</p>
+                            <ul class="check-list">
+                                <li>
+                                    <i class="bi bi-cpu" aria-hidden="true"></i>
+                                    <div class="check-list-text">
+                                        <span>A small <strong>ESP-01s microcontroller</strong></span>
+                                        <!-- TODO: add the shop URLs -->
+                                        <p class="buy-links">
+                                            Buy from
+                                            <a href="https://www.aliexpress.com/w/wholesale-esp01s-module.html" target="_blank" rel="noopener">AliExpress</a>
+                                            or
+                                            <a href="https://www.amazon.com/s?k=esp-01s" target="_blank" rel="noopener">Amazon</a>
+                                        </p>
+                                    </div>
+                                    <a class="check-list-img-link" href="img/esp-01s.jpg" data-lightbox aria-label="Show a larger photo: ESP-01s microcontroller">
+                                        <img class="check-list-img" src="img/esp-01s.jpg" alt="ESP-01s microcontroller" width="1024" height="1024" loading="lazy">
+                                    </a>
+                                </li>
+                                <li>
+                                    <i class="bi bi-thermometer-half" aria-hidden="true"></i>
+                                    <div class="check-list-text">
+                                        <span>The <strong>sensor board</strong> you want to use. You don't need one for the test sensor.</span>
+                                    </div>
+                                    <a class="check-list-img-link" href="img/sensorboard.jpg" data-lightbox aria-label="Show a larger photo: Nemo K sensor board">
+                                        <img class="check-list-img" src="img/sensorboard.jpg" alt="Nemo K sensor board" width="1024" height="1024" loading="lazy">
+                                    </a>
+                                </li>
+                                <li>
+                                    <i class="bi bi-plug" aria-hidden="true"></i>
+                                    <div class="check-list-text">
+                                        <span>A <strong>USB-ESP-01s programmer</strong> that connects the ESP-01s microcontroller to the computer.</span>
+                                        <!-- TODO: add the shop URLs -->
+                                        <p class="buy-links">
+                                            Buy from
+                                            <a href="https://www.aliexpress.com/w/wholesale-esp-01s-programmer.html" target="_blank" rel="noopener">AliExpress</a>
+                                            or
+                                            <a href="https://www.amazon.com/s?k=esp-01s+programmer" target="_blank" rel="noopener">Amazon</a>
+                                        </p>
+                                    </div>
+                                    <a class="check-list-img-link" href="img/programmer.jpg" data-lightbox aria-label="Show a larger photo: USB-ESP-01s programmer">
+                                        <img class="check-list-img" src="img/programmer.jpg" alt="USB-ESP-01s programmer" width="1024" height="1024" loading="lazy">
+                                    </a>
+                                </li>
+                                <li>
+                                    <i class="bi bi-browser-chrome" aria-hidden="true"></i>
+                                    <div class="check-list-text">
+                                        <span>A computer with <strong>Chrome, Edge or Firefox</strong></span>
+                                    </div>
+                                    <a class="check-list-img-link" href="img/laptop.jpg" data-lightbox aria-label="Show a larger photo: Laptop computer">
+                                        <img class="check-list-img" src="img/laptop.jpg" alt="Laptop computer" width="1536" height="1024" loading="lazy">
+                                    </a>
+                                </li>
+                                <li><i class="bi bi-wifi" aria-hidden="true"></i><span>The <strong>name and password</strong> of your boat's WiFi network</span></li>
+                                <li><i class="bi bi-router" aria-hidden="true"></i><span>The <strong>IP address and port</strong> of your Signal K server, for example <code>192.168.0.20</code> and <code>3000</code></span></li>
+                            </ul>
+                            <div class="callout">
+                                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                                <p>
+                                    Trying Nemo K for the first time? Start with the <strong>test sensor</strong>.
+                                    It needs only the board, so you can practise the whole process before wiring anything.
+                                </p>
+                            </div>
                         </section>
                         <section id="connect" class="doc-section">
                             <h2><i class="bi bi-tools" aria-hidden="true"></i>Connect the parts</h2>
@@ -123,11 +169,11 @@
                             <ol class="steps">
                                 <li>
                                     <strong>Connect the microcontroller.</strong>
-                                    Connect the microcontroller to the USB-ESP-01s dongle.
+                                    Connect the microcontroller to the USB-ESP-01s programmer.
                                 </li>
                                 <li>
-                                    <strong>Connect the dongle.</strong>
-                                    Connect the USB-ESP-01s dongle to your computer.
+                                    <strong>Connect the programmer.</strong>
+                                    Connect the USB-ESP-01s programmer to your computer.
                                 </li>
                                 <li>
                                     <strong>Choose what to upload.</strong>
@@ -145,7 +191,7 @@
                                 </li>
                                 <li>
                                     <strong>Press Upload.</strong>
-                                    Your browser opens a small window listing devices. Choose your dongle and press
+                                    Your browser opens a small window listing devices. Choose your programmer and press
                                     <em>Connect</em>. Wait until the page says the upload is finished, then unplug the board.
                                 </li>
                             </ol>
