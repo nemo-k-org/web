@@ -1,0 +1,653 @@
+/*
+ * Nemo K site styles. Loaded after Bootstrap; overrides its CSS variables
+ * with the Nemo K palette (logo/nemok-summary.svg) and the Quicksand font.
+ *
+ * Contrast notes: white text on SteelBlue is only 3.4:1, so buttons and
+ * links use Denim (7.1:1). SteelBlue is for the logo, icons and accents.
+ * DustyRose is always paired with Ink text (7.7:1), never white.
+ */
+
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../fonts/Quicksand-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --nk-steel: #0795c5;
+  --nk-steel-rgb: 7, 149, 197;
+  --nk-lavender: #ddf2ef;
+  --nk-lavender-soft: #eef8f6;
+  --nk-rose: #f2a66f;
+  --nk-denim: #105c91;
+  --nk-denim-rgb: 16, 92, 145;
+  --nk-denim-dark: #0c4870;
+  --nk-ink: #1d2433;
+  --nk-ink-rgb: 29, 36, 51;
+  --nk-muted: #4a5568;
+
+  --bs-body-font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-font-weight: 500;
+  --bs-body-line-height: 1.65;
+  --bs-body-color: var(--nk-ink);
+  --bs-body-color-rgb: var(--nk-ink-rgb);
+  --bs-secondary-color: var(--nk-muted);
+  --bs-emphasis-color: var(--nk-ink);
+  --bs-primary: var(--nk-denim);
+  --bs-primary-rgb: var(--nk-denim-rgb);
+  --bs-link-color: var(--nk-denim);
+  --bs-link-color-rgb: var(--nk-denim-rgb);
+  --bs-link-hover-color: var(--nk-denim-dark);
+  --bs-link-hover-color-rgb: 12, 72, 112;
+  --bs-border-color: #cfe3e0;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1.25rem;
+  --bs-focus-ring-color: rgba(var(--nk-steel-rgb), 0.35);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-feature-settings: 'kern';
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  font-weight: 700;
+  color: var(--nk-denim);
+  letter-spacing: -0.01em;
+}
+
+h1, .h1 { line-height: 1.2; }
+
+strong, b, .fw-semibold, label { font-weight: 650; }
+
+code {
+  color: var(--nk-denim);
+  background: var(--nk-lavender-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+}
+
+.lead {
+  font-weight: 500;
+  color: var(--nk-muted);
+}
+
+/* ---- Buttons and form controls ---------------------------------------- */
+
+.btn {
+  --bs-btn-font-weight: 650;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--nk-steel-rgb), 0.35);
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-border-radius: 2rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--nk-denim);
+  --bs-btn-border-color: var(--nk-denim);
+  --bs-btn-hover-bg: var(--nk-denim-dark);
+  --bs-btn-hover-border-color: var(--nk-denim-dark);
+  --bs-btn-active-bg: var(--nk-denim-dark);
+  --bs-btn-active-border-color: var(--nk-denim-dark);
+  --bs-btn-disabled-bg: var(--nk-denim);
+  --bs-btn-disabled-border-color: var(--nk-denim);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--nk-denim);
+  --bs-btn-border-color: var(--nk-denim);
+  --bs-btn-hover-bg: var(--nk-denim);
+  --bs-btn-hover-border-color: var(--nk-denim);
+  --bs-btn-active-bg: var(--nk-denim-dark);
+  --bs-btn-active-border-color: var(--nk-denim-dark);
+}
+
+.form-control {
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  font-weight: 500;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+  border-color: var(--nk-steel);
+  box-shadow: 0 0 0 0.25rem rgba(var(--nk-steel-rgb), 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--nk-denim);
+  border-color: var(--nk-denim);
+}
+
+.form-text {
+  color: var(--nk-muted);
+}
+
+/* ---- Header and navigation -------------------------------------------- */
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--nk-lavender);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.site-logo img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 2rem;
+  color: var(--nk-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav a .bi {
+  color: var(--nk-steel);
+}
+
+.site-nav a:hover {
+  background: var(--nk-lavender-soft);
+  color: var(--nk-denim);
+}
+
+.site-nav a[aria-current='page'] {
+  background: var(--nk-lavender);
+  color: var(--nk-denim);
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2.5rem 0;
+  background: var(--nk-denim);
+  color: var(--nk-lavender);
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: #fff;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer a:hover {
+  color: var(--nk-lavender);
+}
+
+.site-footer .footer-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  flex: none;
+}
+
+.site-footer .footer-mark img {
+  width: 40px;
+  height: auto;
+}
+
+/* ---- Page sections ----------------------------------------------------- */
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-tint {
+  background: var(--nk-lavender-soft);
+}
+
+.page-intro {
+  padding: 3rem 0 2rem;
+  background: var(--nk-lavender-soft);
+  border-bottom-left-radius: 2.5rem;
+  border-bottom-right-radius: 2.5rem;
+}
+
+.page-intro .lead {
+  max-width: 44rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--nk-denim);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* Landing hero */
+.hero {
+  padding: 4rem 0 4.5rem;
+  background: var(--nk-lavender);
+  border-bottom-left-radius: 3rem;
+  border-bottom-right-radius: 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+}
+
+.hero .lead {
+  font-size: 1.2rem;
+  max-width: 34rem;
+}
+
+.hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Icon in a soft circle */
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--nk-lavender);
+  color: var(--nk-denim);
+  font-size: 1.5rem;
+  flex: none;
+}
+
+.soft-card {
+  height: 100%;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--nk-lavender);
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.soft-card h3 {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+}
+
+.soft-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Numbered steps */
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--nk-rose);
+  color: var(--nk-ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex: none;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  padding-left: 3.5rem;
+  margin-bottom: 1.75rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--nk-rose);
+  color: var(--nk-ink);
+  font-weight: 700;
+}
+
+.steps > li:last-child {
+  margin-bottom: 0;
+}
+
+/* Checklist with icons */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.check-list li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.check-list .bi {
+  color: var(--nk-steel);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  flex: none;
+}
+
+/* Callouts */
+.callout {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  border-radius: var(--bs-border-radius);
+  background: var(--nk-lavender-soft);
+  border-left: 4px solid var(--nk-steel);
+}
+
+.callout > .bi {
+  color: var(--nk-steel);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  flex: none;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-warm {
+  background: #fdf1e8;
+  border-left-color: var(--nk-rose);
+}
+
+.callout-warm > .bi {
+  color: #b86a2e;
+}
+
+/* CTA band */
+.cta-band {
+  padding: 2.5rem;
+  border-radius: 2rem;
+  background: var(--nk-lavender);
+}
+
+/* ---- Instructions page ------------------------------------------------- */
+
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--nk-lavender-soft);
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.toc li {
+  padding: 0.2rem 0;
+}
+
+.toc a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.doc-section {
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--nk-lavender);
+  scroll-margin-top: 1.5rem;
+}
+
+.doc-section:last-child {
+  border-bottom: none;
+}
+
+.doc-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-section h2 .bi {
+  color: var(--nk-steel);
+}
+
+/* Native <details> used as a simple accordion (no JS) */
+.faq details {
+  border: 1px solid var(--nk-lavender);
+  border-radius: var(--bs-border-radius);
+  background: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '\F282'; /* bi-chevron-down */
+  display: inline-block;
+  font-family: 'bootstrap-icons';
+  color: var(--nk-steel);
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.faq details > div {
+  padding: 0 1.15rem 1rem;
+}
+
+/* ---- Upload page ------------------------------------------------------- */
+
+.step-card {
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--nk-lavender);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 4px 18px rgba(var(--nk-denim-rgb), 0.05);
+}
+
+.step-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.step-card-header h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+/* Radio buttons shown as calm, clickable tiles */
+.choice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.choice-list .form-check {
+  position: relative;
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: #fff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.choice-list .form-check:hover {
+  border-color: var(--nk-steel);
+}
+
+.choice-list .form-check:has(.form-check-input:checked) {
+  background: var(--nk-lavender-soft);
+  border-color: var(--nk-denim);
+}
+
+.choice-list .form-check-input {
+  margin-top: 0.3rem;
+  margin-left: -1.75rem;
+}
+
+.choice-list .form-check-label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Make the whole tile clickable */
+.choice-list .form-check-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.choice-hint {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--nk-muted);
+}
+
+.labelUpload {
+  font-weight: 600;
+}
+
+/* Generated sensor parameter fields */
+#sensorParameterArea {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0 1.5rem;
+}
+
+#sensorParameterArea .form-group {
+  margin-bottom: 1.25rem;
+}
+
+#sensorParameterArea label {
+  margin-bottom: 0.35rem;
+}
+
+#sensorParameterArea .form-text {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.upload-status {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--bs-border-radius);
+  background: var(--nk-lavender-soft);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.browser-warning {
+  display: none;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nk-denim);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#panelDebugTerminal {
+  display: none;
+  margin-top: 1rem;
+}
+
+#terminal {
+  padding: 0.5rem;
+  border-radius: var(--bs-border-radius);
+  background: #000;
+  overflow: hidden;
+}

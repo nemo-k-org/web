@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Instructions – Nemo K</title>
+        <link rel="icon" href="img/nemok.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="css/site.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container">
+                <a class="site-logo" href="index.html"><img src="img/nemok-wide.svg" alt="Nemo K" width="152" height="64"></a>
+                <nav aria-label="Main">
+                    <ul class="site-nav">
+                        <li><a href="index.html"><i class="bi bi-house" aria-hidden="true"></i>Home</a></li>
+                        <li><a href="upload.html"><i class="bi bi-usb-plug" aria-hidden="true"></i>Upload</a></li>
+                        <li><a href="instructions.html" aria-current="page"><i class="bi bi-book" aria-hidden="true"></i>Instructions</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="page-intro mb-5">
+                <div class="container">
+                    <span class="eyebrow"><i class="bi bi-book" aria-hidden="true"></i> Instructions</span>
+                    <h1>Building your first Nemo K sensor</h1>
+                    <p class="lead mb-0">
+                        Take it one step at a time. Each step is short, and you can always come back and try again.
+                    </p>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="row g-5">
+                    <aside class="col-lg-3 d-none d-lg-block">
+                        <nav class="toc" aria-label="On this page">
+                            <p class="fw-semibold mb-2">On this page</p>
+                            <ol>
+                                <li><a href="#before">Before you start</a></li>
+                                <li><a href="#introduction">Things you need</a></li>
+                                <li><a href="#connect">Connect the parts</a></li>
+                                <li><a href="#upload">Upload the program</a></li>
+                                <li><a href="#signalk">Connect to Signal K</a></li>
+                                <li><a href="#later">Change settings later</a></li>
+                                <li><a href="#help">If something goes wrong</a></li>
+                            </ol>
+                        </nav>
+                    </aside>
+
+                    <div class="col-lg-9">
+                        <section id="before" class="doc-section">
+                            <h2><i class="bi bi-box-seam" aria-hidden="true"></i>Before you start</h2>
+                            <p>Gather these things before you begin:</p>
+                            <ul class="check-list">
+                                <!-- TODO: name the supported microcontroller board(s) and where to buy them -->
+                                <li><i class="bi bi-cpu" aria-hidden="true"></i><span>A small <strong>ESP-01s microcontroller</strong></span></li>
+                                <li><i class="bi bi-thermometer-half" aria-hidden="true"></i><span>The <strong>sensor board</strong> you want to use. You don't need one for the test sensor.</span></li>
+                                <li><i class="bi bi-plug" aria-hidden="true"></i><span>A <strong>USB-ESP-01s dongle</strong> that connects the ESP-01s microcontroller to the computer.</span></li>
+                                <li><i class="bi bi-browser-chrome" aria-hidden="true"></i><span>A computer with <strong>Chrome, Edge or Firefox</strong></span></li>
+                                <li><i class="bi bi-wifi" aria-hidden="true"></i><span>The <strong>name and password</strong> of your boat's WiFi network</span></li>
+                                <li><i class="bi bi-router" aria-hidden="true"></i><span>The <strong>IP address and port</strong> of your Signal K server, for example <code>192.168.0.20</code> and <code>3000</code></span></li>
+                            </ul>
+                            <div class="callout">
+                                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                                <p>
+                                    Trying Nemo K for the first time? Start with the <strong>test sensor</strong>.
+                                    It needs only the board, so you can practise the whole process before wiring anything.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section id="introduction" class="doc-section">
+                            <h2><i class="bi bi-bag-heart" aria-hidden="true"></i>Things you need</h2>
+                            <p>
+                                A Nemo K sensor has these parts:
+                                <ul>
+                                    <li><strong>The microcontroller</strong> is the heart of the sensor. It gets the measurement from
+                                        the gauge and sends it to the Signal K server.</li>
+                                    <li><strong>The gauge</strong> (e.g. the tank level gauge) is connected to the ESP-01s microcontroller
+                                        via the sensor board. The gauge actually reacts to physical reality what we are measuring.</li>
+                                    <li><strong>The sensor board</strong> has connectors for microcontroller, gauge and power supply
+                                        (12-24 V DC). The board has some electronics. This is the only Nemo K specific hardware you need.</li>
+                                    <li><strong>The program</strong> is the small piece of software that makes your microcontroller,
+                                        sensor board and the actual gauge to work as a sensor. You upload it to the microcontroller
+                                        straight from the <a href="upload.html">upload page</a>; there is nothing to install.
+                                        And it is free!</li>
+                                </ul>
+                                Finally, your boat must have:
+                                <ul>
+                                    <li><strong>The server</strong> is basically a Signal K program which runs on Android device or computer.
+                                        This is the hub of your data and you can see the sensor readings using apps running on the
+                                        Signal K or in your mobile device. You can configure and add meters just as you want
+                                        without drilling any new holes to your beloved yacht.</li>
+                                </ul>
+                            </p>
+                        </section>
+                        <section id="connect" class="doc-section">
+                            <h2><i class="bi bi-tools" aria-hidden="true"></i>Connect the parts</h2>
+                            <!-- TODO: wiring instructions for each sensor (DS18B20, MAX6675, NEO-6M, ADC tank level): pins, resistors, power -->
+                            <p>
+                                Connect the sensor (e.g. the tank gauge) to the sensor board connectors. Each sensor type
+                                has its own wiring. Work with the board unplugged, and check each wire twice before
+                                you power it up. Finally, connect the sensor board to your 12/24 V DC power grid.
+                            </p>
+                            <div class="callout callout-warm">
+                                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                <p>
+                                    Wiring instructions for each sensor are coming soon.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section id="upload" class="doc-section">
+                            <h2><i class="bi bi-usb-plug" aria-hidden="true"></i>Upload the program</h2>
+                            <p>
+                                Uploading the Nemo K program to the microcontroller is not only easy -
+                                it may be the most satisfying thing you've ever done in your whole life!
+                            </p>
+                            <ol class="steps">
+                                <li>
+                                    <strong>Connect the microcontroller.</strong>
+                                    Connect the microcontroller to the USB-ESP-01s dongle.
+                                </li>
+                                <li>
+                                    <strong>Connect the dongle.</strong>
+                                    Connect the USB-ESP-01s dongle to your computer.
+                                </li>
+                                <li>
+                                    <strong>Choose what to upload.</strong>
+                                    For a new sensor, choose <em>Program and settings</em>.
+                                    Later you can upload just new settings, or just a new program version.
+                                </li>
+                                <li>
+                                    <strong>Choose your sensor.</strong>
+                                    Pick the sensor type you have connected to the board.
+                                </li>
+                                <li>
+                                    <strong>Fill in the settings.</strong>
+                                    Type your boat's WiFi name and password, and give the sensor a name such as
+                                    <code>engineroom</code>. Fields you leave empty get a default value.
+                                </li>
+                                <li>
+                                    <strong>Press Upload.</strong>
+                                    Your browser opens a small window listing devices. Choose your dongle and press
+                                    <em>Connect</em>. Wait until the page says the upload is finished, then unplug the board.
+                                </li>
+                            </ol>
+                        </section>
+
+                        <section id="signalk" class="doc-section">
+                            <h2><i class="bi bi-broadcast" aria-hidden="true"></i>Connect to Signal K</h2>
+                            <!-- TODO: check these steps against the firmware and the current Signal K admin UI -->
+                            <p>
+                                Power up the sensor on the boat. It joins your WiFi and asks the Signal K server
+                                for permission to send data.
+                            </p>
+                            <p>
+                                <ol class="steps">
+                                    <li>Open the Signal K server's admin page in your browser.</li>
+                                    <li>Go to <strong>Security → Access Requests</strong>. Your sensor should be in the list, under the name you gave it.</li>
+                                    <li>Set timeout to <strong>NEVER</strong>, give <strong>Read/Write access</strong> and approve the request.
+                                        The sensor starts sending readings, and you'll see them in Signal K's Data Browser.</li>
+                                </ol>
+                            </p>
+                            <p>
+                                Signal K has an <a href="https://signalk.org/community/">extensive community</a> ready to support you with
+                                your projects.
+                            </p>
+                        </section>
+
+                        <section id="later" class="doc-section">
+                            <h2><i class="bi bi-sliders" aria-hidden="true"></i>Change settings later</h2>
+                            <p>
+                                Every sensor has its own small web page. When your computer or phone is on the boat's WiFi,
+                                open <code>http://sensorname.local</code> in a browser, using the Sensor Name you gave.
+                            </p>
+                            <p>
+                                The username is always <code>admin</code>. The password is the Sensor Administrator Password
+                                you set when uploading.
+                            </p>
+                            <p class="mb-0">
+                                You can also upload new settings like you uploaded the program: on the upload page, choose <em>Settings only</em>.
+                            </p>
+                        </section>
+
+                        <section id="help" class="doc-section">
+                            <h2><i class="bi bi-life-preserver" aria-hidden="true"></i>If something goes wrong</h2>
+                            <div class="faq">
+                                <details>
+                                    <summary>My board doesn't appear in the browser's device list</summary>
+                                    <div>
+                                        <!-- TODO: mention USB-serial drivers (e.g. CP210x, CH340) if the supported boards need them -->
+                                        <p>
+                                            Try another USB cable first, because many cables can only charge. Then try another USB port.
+                                            Some boards need a USB driver on Windows and macOS. Check the board seller's pages.
+                                        </p>
+                                    </div>
+                                </details>
+                                <details>
+                                    <summary>The page says my browser is not supported</summary>
+                                    <div>
+                                        <p>
+                                            Uploading needs a browser feature called Web Serial. Please use a recent Chrome, Edge,
+                                            Opera or Firefox on a computer. Phones and tablets can't upload programs.
+                                        </p>
+                                    </div>
+                                </details>
+                                <details>
+                                    <summary>The upload stopped with an error</summary>
+                                    <div>
+                                        <p>
+                                            Unplug the board, plug it back in and try again. If it keeps failing, press
+                                            <em>Show or hide technical details</em> on the upload page. The messages there
+                                            help when you ask for help.
+                                        </p>
+                                    </div>
+                                </details>
+                                <details>
+                                    <summary>The sensor doesn't show up in Signal K</summary>
+                                    <div>
+                                        <p>
+                                            Check that the WiFi name and password are typed exactly right, because capital letters matter.
+                                            Then check the server IP address and port. You can upload corrected settings
+                                            with <em>Settings only</em> without uploading the program again.
+                                        </p>
+                                    </div>
+                                </details>
+                            </div>
+                            <p class="mt-4 mb-0">
+                                Still stuck? Ask on <a href="https://github.com/nemo-k-org">GitHub</a>.
+                                <!-- TODO: link to the preferred support channel (issues, discussions, forum) -->
+                            </p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-md-row gap-4 justify-content-between">
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="footer-mark"><img src="img/nemok.svg" alt="" width="40" height="39"></span>
+                    <div>
+                        <strong class="d-block text-white">Nemo K</strong>
+                        Do-it-yourself Signal K sensors for leisure boats.
+                    </div>
+                </div>
+                <div>
+                    <a href="https://github.com/nemo-k-org"><i class="bi bi-github me-1" aria-hidden="true"></i>Nemo K on GitHub</a>
+                    <p class="mb-0 mt-2 small">Quicksand font © Andrew Paglinawan, <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

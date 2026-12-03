@@ -72,6 +72,10 @@ class ProgramUploader {
 
     m.OnClick('#buttonUploadProgram', this.uploadProgramAndSensorParameters)
 
+    if (!('serial' in navigator)) {
+      m.Show('#browserWarningSerialSupport')
+    }
+
     this.onSensorTypeChange()
     this.onOperationModeChange()
   }
@@ -146,6 +150,9 @@ class ProgramUploader {
         console.error(`Unknown operation mode: ${newOperationMode}`)
       }
     }
+
+    // The settings step is hidden in program mode, so the upload step moves up
+    m.SetText('#stepUploadNumber', newOperationMode === 'program' ? '3' : '4')
   }
 
   uploadProgramAndSensorParameters = async () => {

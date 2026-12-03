@@ -20,7 +20,6 @@ make start          # serves build/ with `python3 -m http.server` (port 8000)
 - The README says `make build`, but no such target exists; use `build-dev` or `build-prod`.
 - Both build targets run lint and typecheck first, so lint or type errors fail the build.
 - esbuild strips types without checking them, so `tsc` (with `noEmit`) is the only type checker. `tsconfig.json` mirrors the esbuild setup (`target: es2020`, `moduleResolution: bundler`, `isolatedModules`). TypeScript 6 turns on `strict` by default, so null checks apply.
-- CSS imports in TS are typed by `src/js/global.d.ts`.
 - `build/` is gitignored and is the deploy root. Firmware binaries are **not** built here: they must be placed manually in `build/firmware/` with the filenames referenced in `src/js/constants.ts`.
 
 ### Tests and publishing (legacy)
@@ -29,7 +28,27 @@ make start          # serves build/ with `python3 -m http.server` (port 8000)
 
 ## Architecture
 
-Single entry point `src/js/index.ts` → bundled by esbuild (`esbuild.common.mjs` + dev/prod overrides) into `build/index.js`/`index.css`. `src/html/index.html` and `index.css` (→ `build/local.css`) are copied as-is, as are `xterm.js`/`xterm.css` and `littlefs.wasm` from `node_modules`.
+The site has three static pages in `src/html/`: `index.html` (landing), `upload.html` (the flashing tool) and `instructions.html`. They share a header, nav and footer that are copied by hand into each page, so change all three together. Only `upload.html` loads JavaScript: the single esbuild entry `src/js/upload.ts` → `build/upload.js`. The other pages are plain HTML and CSS; the FAQ uses native `<details>`.
+
+The Makefile's `STATIC_TARGETS` copies everything else into `build/`:
+- the pages
+- `src/css/site.css` → `build/css/`
+- Bootstrap CSS and Bootstrap Icons from `node_modules` → `build/vendor/`
+- the Quicksand variable font and its `OFL.txt`, unzipped from `logo/Quicksand.zip` → `build/fonts/`
+- logos from `logo/svg/` → `build/img/`
+- `xterm.css` and `littlefs.wasm`. The LittleFS library loads `littlefs.wasm` from the site root.
+
+Nothing is loaded from a CDN. Only Bootstrap, Bootstrap Icons and MQuery are allowed; don't add other UI frameworks.
+
+### Visual design
+
+The colours and font come from `logo/nemok-summary.svg`: SteelBlue `#0795C5`, Lavender `#DDF2EF`, DustyRose `#F2A66F`, Denim `#105C91`, Ink text `#1D2433`, and the Quicksand font. `src/css/site.css` sets them as Bootstrap CSS variables (`--bs-*`) and its own `--nk-*` variables. The tone should be calm and friendly for non-technical boat owners.
+
+Contrast rules:
+- White on SteelBlue is only 3.4:1, so buttons and links use Denim, and SteelBlue is for icons, the logo and accents.
+- DustyRose always takes Ink text, never white.
+
+Don't add images. Use the logos in `logo/` and Bootstrap Icons only.
 
 Flow:
 - `ProgramUploader` wires up the UI: the `operationMode` radio (`both` | `program` | `settings`) and the `sensorType` radio, then runs the upload when the button is clicked.

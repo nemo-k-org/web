@@ -77,8 +77,15 @@ class DebugTerminal {
     console.debug(`firmwareUploadProgress: ${percent}`)
   }
 
+  // Shows the latest upload message on the page, so the user doesn't need
+  // to open the debug terminal to follow the upload
   firmwareUploadMessage = (message: string) => {
     console.debug(`firmwareUploadMessage: ${message}`)
+    const trimmed = message.trim()
+    if (trimmed !== '') {
+      m.SetText('#uploadStatus', trimmed)
+      m.Show('#uploadStatus')
+    }
   }
 }
 

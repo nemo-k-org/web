@@ -1,29 +1,61 @@
-build/index.html: src/html/index.html
-	cp src/html/index.html build/
+PAGES := index upload instructions
 
-build/local.css: src/html/index.css
-	cp src/html/index.css build/local.css
+STATIC_TARGETS := \
+	$(PAGES:%=build/%.html) \
+	build/css/site.css \
+	build/vendor/bootstrap/bootstrap.min.css \
+	build/vendor/bootstrap-icons/bootstrap-icons.min.css \
+	build/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2 \
+	build/vendor/bootstrap-icons/fonts/bootstrap-icons.woff \
+	build/fonts/Quicksand-VariableFont_wght.ttf \
+	build/fonts/OFL.txt \
+	build/img/nemok.svg \
+	build/img/nemok-wide.svg \
+	build/img/nemok-tall.svg \
+	build/xterm.css \
+	build/littlefs.wasm
+
+build/%.html: src/html/%.html
+	@mkdir -p $(@D)
+	cp $< $@
+
+build/css/%.css: src/css/%.css
+	@mkdir -p $(@D)
+	cp $< $@
+
+build/vendor/bootstrap/%: node_modules/bootstrap/dist/css/%
+	@mkdir -p $(@D)
+	cp $< $@
+
+build/vendor/bootstrap-icons/%: node_modules/bootstrap-icons/font/%
+	@mkdir -p $(@D)
+	cp $< $@
+
+build/fonts/%: logo/Quicksand.zip
+	@mkdir -p $(@D)
+	unzip -p $< $* > $@
+
+build/img/%.svg: logo/svg/%.svg
+	@mkdir -p $(@D)
+	cp $< $@
+
+build/xterm.css: node_modules/xterm/css/xterm.css
+	cp $< $@
+
+build/littlefs.wasm: node_modules/@nemo-k-org/littlefs-wasm-preferences/dist/littlefs.wasm
+	cp $< $@
 
 .PHONY: clean-build-targets
 clean-build-targets:
-	-rm build/index.*
+	-rm -f build/upload.js build/upload.js.map
 
-.PHONY: build-dev
+.PHONY: build-js-dev
 build-js-dev: clean-build-targets
 	node ./esbuild.dev.mjs
 
-.PHONY: build-prod
+.PHONY: build-js-prod
 build-js-prod: clean-build-targets
 	node ./esbuild.prod.mjs
-
-build/xterm.css: node_modules/xterm/css/xterm.css
-	cp node_modules/xterm/css/xterm.css build/
-
-build/xterm.js: node_modules/xterm/lib/xterm.js
-	cp node_modules/xterm/lib/xterm.js build/
-
-build/littlefs.wasm: node_modules/@nemo-k-org/littlefs-wasm-preferences/dist/littlefs.wasm
-	cp node_modules/@nemo-k-org/littlefs-wasm-preferences/dist/littlefs.wasm build/
 
 .PHONY: lint-js
 lint-js:
@@ -34,10 +66,10 @@ typecheck:
 	npx tsc -p .
 
 .PHONY: build-dev
-build-dev: lint-js typecheck build-js-dev build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
+build-dev: lint-js typecheck build-js-dev $(STATIC_TARGETS)
 
 .PHONY: build-prod
-build-prod: lint-js typecheck build-js-prod build/index.html build/local.css build/xterm.css build/xterm.js build/littlefs.wasm
+build-prod: lint-js typecheck build-js-prod $(STATIC_TARGETS)
 
 .PHONY: start
 start:

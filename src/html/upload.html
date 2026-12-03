@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Upload a program – Nemo K</title>
+        <link rel="icon" href="img/nemok.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="xterm.css">
+        <link rel="stylesheet" href="css/site.css">
+        <script src="upload.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container">
+                <a class="site-logo" href="index.html"><img src="img/nemok-wide.svg" alt="Nemo K" width="152" height="64"></a>
+                <nav aria-label="Main">
+                    <ul class="site-nav">
+                        <li><a href="index.html"><i class="bi bi-house" aria-hidden="true"></i>Home</a></li>
+                        <li><a href="upload.html" aria-current="page"><i class="bi bi-usb-plug" aria-hidden="true"></i>Upload</a></li>
+                        <li><a href="instructions.html"><i class="bi bi-book" aria-hidden="true"></i>Instructions</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="page-intro mb-5">
+                <div class="container">
+                    <span class="eyebrow"><i class="bi bi-usb-plug" aria-hidden="true"></i> Upload</span>
+                    <h1>Upload a program to your sensor</h1>
+                    <p class="lead mb-0">
+                        Plug your microcontroller board into this computer with a USB cable, then go through
+                        the steps below. Not sure where to start? Have a look at the
+                        <a href="instructions.html">instructions</a>.
+                    </p>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-10">
+
+                        <div id="browserWarningSerialSupport" class="callout callout-warm browser-warning" role="alert">
+                            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                            <div>
+                                <p class="mb-1"><strong>This browser can't talk to your microcontroller.</strong></p>
+                                <p>
+                                    Uploading needs a feature called Web Serial, which this browser doesn't have.
+                                    Please open this page in a recent Chrome, Edge, Firefox or Opera.
+                                </p>
+                            </div>
+                        </div>
+
+                        <section class="step-card" aria-labelledby="stepModeTitle">
+                            <div class="step-card-header">
+                                <span class="step-number">1</span>
+                                <h2 id="stepModeTitle">What do you want to upload?</h2>
+                            </div>
+                            <form class="choice-list">
+                                <div class="form-check">
+                                    <input class="form-check-input radioOperationMode" type="radio" name="operationMode" id="operationModeBoth" value="both" checked>
+                                    <label class="form-check-label" for="operationModeBoth">
+                                        Program and settings
+                                        <span class="choice-hint">For a new sensor</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input radioOperationMode" type="radio" name="operationMode" id="operationModeProgram" value="program">
+                                    <label class="form-check-label" for="operationModeProgram">
+                                        Program only
+                                        <span class="choice-hint">Update the program, keep the settings</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input radioOperationMode" type="radio" name="operationMode" id="operationModeSettings" value="settings">
+                                    <label class="form-check-label" for="operationModeSettings">
+                                        Settings only
+                                        <span class="choice-hint">Change WiFi or server details</span>
+                                    </label>
+                                </div>
+                            </form>
+                        </section>
+
+                        <section class="step-card" aria-labelledby="stepSensorTitle">
+                            <div class="step-card-header">
+                                <span class="step-number">2</span>
+                                <h2 id="stepSensorTitle">Choose your sensor</h2>
+                            </div>
+                            <form>
+                                <p class="labelUpload" id="labelUploadProgram">Which program should the sensor run?</p>
+                                <p class="labelUpload" id="labelUploadSettings">Which sensor do you have?</p>
+
+                                <!-- Filled from FIRMWARES in src/js/constants.ts -->
+                                <div id="sensorTypeArea" class="choice-list"></div>
+                            </form>
+                        </section>
+
+                        <section id="formSettings" class="step-card" aria-labelledby="stepSettingsTitle">
+                            <div class="step-card-header">
+                                <span class="step-number">3</span>
+                                <h2 id="stepSettingsTitle">Settings</h2>
+                            </div>
+
+                            <p>
+                                Please check that at least the <strong>WiFi name</strong>, <strong>WiFi password</strong>
+                                and <strong>Sensor Name</strong> are correct, so the sensor can join your boat's network.
+                            </p>
+                            <div class="callout">
+                                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                <p>
+                                    Fields you leave empty get a sensible default value. You can change every setting
+                                    later on the sensor's own web page. The Sensor Name field tells you how to find it.
+                                </p>
+                            </div>
+
+                            <form>
+                                <!-- Filled from SENSOR_PARAMETERS in src/js/constants.ts -->
+                                <div id="sensorParameterArea"></div>
+                            </form>
+                        </section>
+
+                        <section class="step-card" aria-labelledby="stepUploadTitle">
+                            <div class="step-card-header">
+                                <span class="step-number" id="stepUploadNumber">4</span>
+                                <h2 id="stepUploadTitle">Upload</h2>
+                            </div>
+
+                            <ul class="check-list mb-4">
+                                <li><i class="bi bi-plug" aria-hidden="true"></i><span>Make sure the microcontroller is plugged in with a USB-ESP-01s dongle.</span></li>
+                                <li><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span>After you press the button, your browser asks which device to use. Pick your board from the list and press <em>Connect</em>.</span></li>
+                                <li><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Uploading takes typicalle 20-30 seconds. Please keep the dongle connected until it's done.</span></li>
+                            </ul>
+
+                            <button type="button" class="btn btn-primary btn-lg" id="buttonUploadProgram">
+                                Upload Program and Settings
+                            </button>
+
+                            <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+
+                            <p class="mt-4 mb-0 small">
+                                <button type="button" class="link-button" id="buttonToggleDebugTerminal">
+                                    <i class="bi bi-terminal me-1" aria-hidden="true"></i>Show or hide technical details
+                                </button>
+                            </p>
+
+                            <div id="panelDebugTerminal">
+                                <p class="small text-secondary">
+                                    The messages below can help in solving problems with uploading.
+                                </p>
+                                <div id="terminal"></div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-md-row gap-4 justify-content-between">
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="footer-mark"><img src="img/nemok.svg" alt="" width="40" height="39"></span>
+                    <div>
+                        <strong class="d-block text-white">Nemo K</strong>
+                        Do-it-yourself Signal K sensors for leisure boats.
+                    </div>
+                </div>
+                <div>
+                    <a href="https://github.com/nemo-k-org"><i class="bi bi-github me-1" aria-hidden="true"></i>Nemo K on GitHub</a>
+                    <p class="mb-0 mt-2 small">Quicksand font © Andrew Paglinawan, <a href="fonts/OFL.txt">SIL Open Font License</a>.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
